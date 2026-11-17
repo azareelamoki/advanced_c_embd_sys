@@ -1,0 +1,32 @@
+Exercice pratique : gestion dynamique de cinq capteurs
+Contexte professionnel :
+
+Developper un module logiciel chargé de collecter les mesures de plusieurs capteurs dans un système embarqué.
+
+Cahier des charges :
+
+Le programme doit :
+- Allouer dynamiquement un tableau de cinq pointeurs vers des entiers.
+- Allouer individuellement la mémoire nécessaire à chaque mesure.
+- Initialiser les mesures avec des valeurs de ton choix.
+- Afficher les cinq mesures.
+- Modifier la mesure du troisième capteur.
+- Afficher à nouveau les mesures.
+- Libérer correctement toute la mémoire.
+
+Contraintes techniques :
+- Utiliser malloc ou calloc.
+- Utiliser un double pointeur.
+- Vérifier chaque allocation.
+- Gérer correctement les échecs d'allocation.
+- Éviter toute fuite mémoire.
+- Respecter les bonnes pratiques du C.
+Environnement : GCC sous Linux.
+
+Critères de revue:
+
+- La justesse des allocations.
+- La manipulation des pointeurs.
+- La gestion des erreurs.
+- La libération des ressources.
+- La lisibilité et l'organisation du code.
