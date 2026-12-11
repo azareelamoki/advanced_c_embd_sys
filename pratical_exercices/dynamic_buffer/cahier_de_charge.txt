@@ -1,0 +1,28 @@
+Exercice pratique : Buffer dynamique
+Contexte professionnel
+Tu travailles sur un système embarqué qui reçoit des données provenant d'un module GPS via UART.
+
+La quantité de données reçues n'est pas connue à l'avance.
+
+Tu dois développer un buffer dynamique capable d'augmenter sa capacité lorsque nécessaire.
+Cahier des charges
+Développer une structure :
+typedef struct
+{
+    int *data;
+    size_t size;
+    size_t capacity;
+} DynamicBuffer;
+Avec les fonctions suivantes :
+int buffer_init(DynamicBuffer *buffer, size_t capacity);
+
+int buffer_push(DynamicBuffer *buffer, int value);
+
+void buffer_free(DynamicBuffer *buffer);
+Contraintes :
+- Utiliser malloc().
+- Utiliser realloc().
+- Vérifier les échecs d'allocation.
+- Éviter les débordements arithmétiques.
+- Augmenter automatiquement la capacité lorsque le buffer est plein.
+- Ne jamais perdre les données déjà enregistrées.
