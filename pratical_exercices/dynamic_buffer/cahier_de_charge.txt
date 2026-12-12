@@ -14,11 +14,13 @@ typedef struct
     size_t capacity;
 } DynamicBuffer;
 Avec les fonctions suivantes :
+
 int buffer_init(DynamicBuffer *buffer, size_t capacity);
 
 int buffer_push(DynamicBuffer *buffer, int value);
 
 void buffer_free(DynamicBuffer *buffer);
+
 Contraintes :
 - Utiliser malloc().
 - Utiliser realloc().

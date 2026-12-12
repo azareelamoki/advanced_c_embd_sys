@@ -33,11 +33,25 @@ int buffer_push(DynamicBuffer *buffer, int value)
     }
 
     if (buffer->capacity == 0) {
-        printf("Capacity out of range!\n");
+        printf("Capacity shoulde be different from 0!\n");
         return -1;
     }
 
-    if (buffer->size == buffer->capacity) {
+    if(buffer->data == NULL) {
+        printf("Error data might be corrupted!\n");
+        return -1;
+    }
+
+    if (buffer->capacity < buffer->size) {
+        printf("Action denied, size should always be lower than capacity!\n");
+        return -1;
+    }
+
+    if (buffer->capacity > buffer->size) {
+        buffer->data[buffer->size] = value;
+    }
+
+    else if (buffer->size == buffer->capacity && buffer->capacity > 0) {
 
         if (buffer->capacity > (SIZE_MAX / sizeof(int)) / 2) {
             printf("Capacity out of range!\n");
@@ -54,17 +68,11 @@ int buffer_push(DynamicBuffer *buffer, int value)
         buffer->data = data_tmp;
         buffer->capacity = new_capacity;
         buffer->data[buffer->size] = value;
-        buffer->size += 1;
-        return 0;
+
     }
 
-    // if (buffer->size >= buffer->capacity) {
-    //     printf("Size should be lower than capacity!\n");
-    //     return -1;
-    // }
-
-    buffer->data[buffer->size] = value;
     buffer->size += 1;
+
     return 0;
 }
 
