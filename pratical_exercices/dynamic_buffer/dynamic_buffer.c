@@ -18,13 +18,13 @@ int buffer_init(DynamicBuffer *buffer, size_t capacity)
         printf("Allocation failed when initializing buffer's data!");
         return -1;
     }
-
+ 
     buffer->capacity = capacity;
     buffer->size = 0;
-
+     
     return 0;
-}
-
+} 
+ 
 int buffer_push(DynamicBuffer *buffer, int value)
 {
     if (buffer == NULL) {
